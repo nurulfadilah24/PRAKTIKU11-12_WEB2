@@ -67,7 +67,7 @@ Library yang digunakan:
 
 Tambahkan screenshot struktur project.
 
----
+### v
 
 # Langkah 2 - Membuat Tampilan Daftar Artikel
 
@@ -87,7 +87,7 @@ Komponen yang ditampilkan:
 
 Tambahkan screenshot hasil daftar artikel.
 
----
+### vv
 
 # Langkah 3 - Membuat Koneksi API Menggunakan Axios
 
