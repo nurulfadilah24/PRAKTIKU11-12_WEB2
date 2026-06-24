@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test VueJS</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <h1>Test VueJS</h1>
+        <button @click="loadData">Load Data</button>
+        
+        <div v-if="loading">Loading...</div>
+        <div v-if="error" style="color: red;">Error: {{ error }}</div>
+        
+        <ul>
+            <li v-for="item in artikel" :key="item.id">
+                {{ item.id }} - {{ item.judul }} - {{ statusText(item.status) }}
+            </li>
+        </ul>
+        
+        <div v-if="artikel.length === 0">Belum ada data</div>
+    </div>
+    
+    <script>
+    const { createApp } = Vue
+    const apiUrl = 'http://localhost/labci4/public'
+    
+    createApp({
+        data() {
+            return {
+                artikel: [],
+                loading: false,
+                error: null
+            }
+        },
+        methods: {
+            loadData() {
+                this.loading = true
+                this.error = null
+                
+                console.log('Mengambil data dari:', apiUrl + '/post')
+                
+                axios.get(apiUrl + '/post')
+                    .then(response => {
+                        console.log('Response:', response)
+                        if (response.data && response.data.artikel) {
+                            this.artikel = response.data.artikel
+                            console.log('Data:', this.artikel)
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error)
+                        this.error = error.message
+                    })
+                    .finally(() => {
+                        this.loading = false
+                    })
+            },
+            statusText(status) {
+                return status == 1 ? 'Publish' : 'Draft'
+            }
+        },
+        mounted() {
+            this.loadData()
+        }
+    }).mount('#app')
+    </script>
+</body>
+</html>
